@@ -3,7 +3,7 @@
 > 菜单栏小灯：看着 Codex 干活。
 > 与「WB小灯」同一套灯语规则，读的是 Codex 的会话日志。
 >
-> **版本**：**V1.7**（2026-11-02）—— ①**忙碌时长三口径**（刚哥指出「宣传与实际不自洽」）：状态行由「已忙 X 分 X 秒」改成「**工作中 · 本轮 0:21 · 今日 2:13**」，闲时显示「**闲置中 · 今日 2:13 · 今天 8 轮**」——原来只统计**本轮连续**忙碌、一闲置就归零，与「今天干了多少活」的直觉对不上；现在补上跨轮累加的**今日累计**与**今日轮次**，落 `standardUserDefaults`，跨自然日自动清零、退出前落盘。｜**V1.6**（2026-11-01）—— ①**菜单加「关于 Codex小灯」区块**（版本 + 项目主页 + 问题反馈，交接单 JJ-2026-1101-01）；②**菜单「本周剩余」下面加一行充值卡**：`充值卡 **1** 张 · 到期 11月7日 06:35（北京）`（张数绿色加粗；只给张数 + 最近那张的到期时间，不展开明细）。数据源是新接口 `GET /backend-api/wham/rate-limit-reset-credits`（注意是**连字符**，下划线那个是 404），返回 `credits[].status/expires_at` + `available_count`；只统计 `status=available` 的卡、日期取最早到期的那张、按本机时区显示。10 分钟查一次（不跟 60 秒的用量刷新一起刷）。｜**视觉分层**（刚哥定）：只有**可点按钮**用亮白 + 黑体粗（Tibo 项），其余只读信息行（闲置中 / 5小时剩余 / 本周剩余 / 充值卡）文字统一**次级灰**，数字仍绿（5小时 0% 时黄呼吸）｜菜单另加「**去Tibo 的 X 账号看看**」（**只有 Tibo 四个字母黑体粗**、其余常规体，单独放两个分隔线中间）→ 一键跳 `x.com/thsottiaux`——Codex 额度重置消息的第一现场（OpenAI 无重置状态页，都是 Codex&ChatGPT 负责人 Tibo 在 X 先发）。｜**V1.5**（2026-10-28）—— **真修「换完提示音重启会丢」**：app 的 Bundle ID 叫 `local.codex.light`，代码却用同名 `initWithSuiteName:` 建 suite，macOS 直接忽略（"own bundle identifier as suite name does not work"），偏好只在进程内存里、从不落盘；改用 `standardUserDefaults`（与 WB小灯 V2.6 同源同病同修，已在 .app 里实测验证）。｜V1.4（2026-10-27）—— 菜单「重启 / 退出」**配上图标**：重启=循环箭头（arrow.triangle.2.circlepath）、退出=方框叉（xmark.square），SF Symbols 13pt Medium，与 WB小灯 同款同尺寸。｜V1.3（2026-10-27）—— ①第二行整行换成「**工作中 · 已忙 X 分 X 秒**」（文字白、两个数字绿，复用的就是驱动 C 灯闪的那个忙碌时长参数）；原来「最近活动：X小时X分X秒前」这一行**彻底删除**（前台菜单、后台计算都不再保留）；②**修提示音偏好不落盘**（换完音重启会丢，详见 1.1）。｜V1.2（2026-10-27）：「最近活动」行状态词去掉。｜V1.1（2026-10-27）：菜单宽度统一 314、状态词去闪烁。｜V1.0：当前任务第一行绿字 15 半粗。｜V0.9：分隔线。｜V0.8：菜单 0% 黄呼吸。｜V0.6：真实用量。｜**文档整理**：W｜2026-10-12
+> **版本**：**V1.7**（2026-11-02）—— ①**忙碌时长三口径**（实测发现「宣传与实际不自洽」）：状态行由「已忙 X 分 X 秒」改成「**工作中 · 本轮 0:21 · 今日 2:13**」，闲时显示「**闲置中 · 今日 2:13 · 今天 8 轮**」——原来只统计**本轮连续**忙碌、一闲置就归零，与「今天干了多少活」的直觉对不上；现在补上跨轮累加的**今日累计**与**今日轮次**，落 `standardUserDefaults`，跨自然日自动清零、退出前落盘。｜**V1.6**（2026-11-01）—— ①**菜单加「关于 Codex小灯」区块**（版本 + 项目主页 + 问题反馈）；②**菜单「本周剩余」下面加一行充值卡**：`充值卡 **1** 张 · 到期 11月7日 06:35（北京）`（张数绿色加粗；只给张数 + 最近那张的到期时间，不展开明细）。数据源是新接口 `GET /backend-api/wham/rate-limit-reset-credits`（注意是**连字符**，下划线那个是 404），返回 `credits[].status/expires_at` + `available_count`；只统计 `status=available` 的卡、日期取最早到期的那张、按本机时区显示。10 分钟查一次（不跟 60 秒的用量刷新一起刷）。｜**视觉分层**（设计决定）：只有**可点按钮**用亮白 + 黑体粗（Tibo 项），其余只读信息行（闲置中 / 5小时剩余 / 本周剩余 / 充值卡）文字统一**次级灰**，数字仍绿（5小时 0% 时黄呼吸）｜菜单另加「**去Tibo 的 X 账号看看**」（**只有 Tibo 四个字母黑体粗**、其余常规体，单独放两个分隔线中间）→ 一键跳 `x.com/thsottiaux`——Codex 额度重置消息的第一现场（OpenAI 无重置状态页，都是 Codex&ChatGPT 负责人 Tibo 在 X 先发）。｜**V1.5**（2026-10-28）—— **真修「换完提示音重启会丢」**：app 的 Bundle ID 叫 `local.codex.light`，代码却用同名 `initWithSuiteName:` 建 suite，macOS 直接忽略（"own bundle identifier as suite name does not work"），偏好只在进程内存里、从不落盘；改用 `standardUserDefaults`（与 WB小灯 V2.6 同源同病同修，已在 .app 里实测验证）。｜V1.4（2026-10-27）—— 菜单「重启 / 退出」**配上图标**：重启=循环箭头（arrow.triangle.2.circlepath）、退出=方框叉（xmark.square），SF Symbols 13pt Medium，与 WB小灯 同款同尺寸。｜V1.3（2026-10-27）—— ①第二行整行换成「**工作中 · 已忙 X 分 X 秒**」（文字白、两个数字绿，复用的就是驱动 C 灯闪的那个忙碌时长参数）；原来「最近活动：X小时X分X秒前」这一行**彻底删除**（前台菜单、后台计算都不再保留）；②**修提示音偏好不落盘**（换完音重启会丢，详见 1.1）。｜V1.2（2026-10-27）：「最近活动」行状态词去掉。｜V1.1（2026-10-27）：菜单宽度统一 314、状态词去闪烁。｜V1.0：当前任务第一行绿字 15 半粗。｜V0.9：分隔线。｜V0.8：菜单 0% 黄呼吸。｜V0.6：真实用量。｜**文档整理**：W｜2026-10-12
 > **源码**：`源码/Codex小灯.m`（单文件 1321 行）｜**产物**：`发布版/Codex小灯.app`（版本 1.7）
 > **开源**：https://github.com/GGV-007/codex-lamp ｜**反馈**：https://github.com/GGV-007/codex-lamp/issues
 > **作者**：Codex（原始实现）｜**本版文档**：W 实测审查后编写，含三项待修问题
@@ -32,7 +32,7 @@
 2. 认 `turn_aborted` → 打断立刻红，而不是等 30 秒兜底
 3. 补 `--selftest`（断言）+ `--replay`（真实日志重放）+ `--state`（一行状态），把「判定对不对」变成可验证的事
 
-**本版已做（2026-10-12，刚哥点名要的）**：**干完活响一声「叮」**——灯从绿转红时播提示音，菜单里可开可关、可换音（16 个候选）。三项必修仍未动。详见第 2.4 节。
+**本版已做（2026-10-12，）**：**干完活响一声「叮」**——灯从绿转红时播提示音，菜单里可开可关、可换音（16 个候选）。三项必修仍未动。详见第 2.4 节。
 
 ---
 
@@ -47,7 +47,7 @@
 点一下 **C** 展开面板：
 
 ```
-当前任务：抖音发布辅助平台         ← V1.0：第一行，整行绿字 15 半粗（大一号）
+当前任务：示例任务         ← V1.0：第一行，整行绿字 15 半粗（大一号）
 工作中 · 已忙 3 分 12 秒            ← V1.3：整行替换掉「最近活动」（与 WB 同款）；文字白、两个数字绿；闲=「闲置中」
 ────────────────────────
 5小时剩余：91% · 20 分钟后重置   ← V0.6：真实用量；V0.8：数字为 0% 时黄色呼吸（与菜单栏 C 同频同相）
@@ -56,7 +56,7 @@
 ────────────────────────
 去Tibo 的 X 账号看看              ← V1.6：跳 @thsottiaux（额度重置第一现场），黑体粗 + 亮白＝「可点」
 ────────────────────────
-测试网速                          ← V0.6 追加：默认浏览器打开 fast.com 测速（刚哥定：不显示网址）
+测试网速                          ← V0.6 追加：默认浏览器打开 fast.com 测速（设计决定：不显示网址）
 打开 Codex
 更换提示音 ▸                      ← 子菜单：开关 + 16 个音源（点音名即试听并设为当前）
 关于 Codex小灯 ▸                  ← V1.6：版本 1.6 / 打开项目主页 ↗ / 问题反馈 ↗
@@ -65,7 +65,7 @@
 退出 Codex小灯 ⊠                  ← V1.4 配「方框叉」图标（两行图标同 13pt，与 WB 同款）
 ```
 
-> **V1.6 追加（交接单 JJ-2026-1101-01，刚哥 2026-11-01 拍板）**：两个小灯已开源到 GitHub，
+> **V1.6 追加**：两个小灯已开源到 GitHub，
 > 但应用内**没有任何署名与出处**。故在菜单「更换提示音」下方、重启项上方加「**关于 Codex小灯**」子菜单：
 > `版本 1.6`（纯显示、`enabled=NO`，灰色＝不可点）＋ `打开项目主页 ↗` ＋ `问题反馈 ↗`
 > （两个外链走 `[[NSWorkspace sharedWorkspace] openURL:]`，系统默认浏览器打开）。
@@ -75,10 +75,10 @@
 > 启动时 `CODEX_LIGHT_DEBUG=1` 会比对并打印告警（防「改了源码忘了升 plist」）。
 > 不放任何个人邮箱或联系方式。
 
-> **V0.4 变更（刚哥指定）**：菜单只保留以上 5 项。删掉了「动作」「依据」两行状态、
+> **V0.4 变更（设计决定）**：菜单只保留以上 5 项。删掉了「动作」「依据」两行状态、
 > 「最近 Codex 项目」列表和「演示忙碌 30 秒」演示模式。「退出」条目名同步改成 app 现名。
 > **V0.6 变更（2026-10-17）**：新增 Codex 真实用量（5 小时剩余 / 本周剩余），详见 2.5；
-> 同日追加（刚哥指定）：栏序对调——最近活动/当前任务第一栏、用量第二栏；刷新 300 秒 → 60 秒（主动拉取，分钟级刚好）；
+> 同日追加（设计决定）：栏序对调——最近活动/当前任务第一栏、用量第二栏；刷新 300 秒 → 60 秒（主动拉取，分钟级刚好）；
 > 「最近活动」状态词染色：进行中=绿色并跟随菜单栏 C 同步闪烁，已完成=红色常亮（renderDetailLine，与 C 同一套灯语色）。
 > 同日追加：菜单新增「测试网速」，点击用默认浏览器打开 fast.com，菜单上不显示网址（openFastCom:）。
 > **2026-10-22 追加**：菜单栏 C 旁边直接挂剩余额度，格式 **`C 46% 20:22 / 91%`**——
@@ -87,23 +87,23 @@
 > 用量未拿到前只显示 C。实现：`fiveHourLeft` / `weekLeft` / `fiveHourReset` + `renderStatusTitle` 拼接富文本，
 > 状态项长度改为自适应（-1），否则会被 24pt 定宽截断。本周那个额度不显示重置时间，只给 5 小时窗口配。
 > 百分比数字（91% / 96%）用绿色突出，其余文字保持黑白层级。
-> **V0.7 变更（2026-10-25，刚哥指定）**：5 小时额度耗尽（0%）时，菜单栏的「0%」变成**黄色呼吸**——
+> **V0.7 变更（2026-10-25，设计决定）**：5 小时额度耗尽（0%）时，菜单栏的「0%」变成**黄色呼吸**——
 > systemYellow + alpha 按余弦 0.25↔1.0 平滑往复，周期 2.6 秒（`kBreathTick=0.05s` 每帧重画，
 > `updateBreathTimer` 挂在每秒巡检 `updateState` 里：0% 开呼吸、回到有量关掉并恢复常亮）。
 > 只染百分比本身；重置时间点保持红色常亮、`/本周%` 不参与；与忙闲绿闪（0.55s 硬切）完全独立。
 > 实测采样：alpha 0.56→0.34→0.25（谷）→0.34→0.58→1.00（峰），黄色 R=1.00 G=0.84 B=0.00。
-> **V1.0 变更（2026-10-26，刚哥指定）**：面板前两行对调——「当前任务」第一行、整行绿色 15 半粗（比常规行大一号，文本框加高防截字）；
+> **V1.0 变更（2026-10-26，设计决定）**：面板前两行对调——「当前任务」第一行、整行绿色 15 半粗（比常规行大一号，文本框加高防截字）；
 > 「最近活动：X小时X分X秒前 · 状态」放第二行，样式不动（12 常规灰字，状态词仍绿闪/红常亮）。
 > 探针实测：第 0 行=「当前任务：…」15.0 号绿字，第 1 行=「最近活动：…」12.0 号。
 
-> **V1.3 变更（2026-10-27，刚哥指定）**：第二行「最近活动：X小时X分X秒前」**整行删掉**（刚哥定：没意义），
+> **V1.3 变更（2026-10-27，设计决定）**：第二行「最近活动：X小时X分X秒前」**整行删掉**（设计决定：没意义），
 > 换成与 WB 小灯同款的「**工作中 · 已忙 X 分 X 秒**」——文字 `labelColor`（白）、两个数字 `systemGreenColor`（绿）。
 > 数据来源就是**原本驱动 C 灯闪烁的那个忙碌时长**：新增 `@property NSTimeInterval busySince`，
 > 在「闲 → 忙」的边沿记下当前时间戳，「忙 → 闲」的那一刻清零；`renderDetailLine` 里现算 `now - busySince`；
 > 闲着时这一行直接写「闲置中」（白字，不参与染色）。连带删除：原来的 `detailAgeText` 拼接、
 > 菜单占位文案改成「闲置中」、`detailField.textColor` 默认 `labelColor`。前后台都不再留「最近活动」这四个字。
 
-### 1.6 V1.7：忙碌时长三口径（本轮 / 今日累计 / 今日轮次）（2026-11-02 刚哥指出）
+### 1.6 V1.7：忙碌时长三口径（本轮 / 今日累计 / 今日轮次）（2026-11-02 实测发现）
 
 **问题**：宣传口径说「它今天忙了几分几秒」，但 V1.3 的状态行 `工作中 · 已忙 X 分 X 秒` 统计的只是
 **本轮连续**忙碌时长——Codex 中间一停，`busySince` 就清零，用户看到的是「0 分 21 秒」。
@@ -140,14 +140,14 @@ debug 版用哨兵文件 `/tmp/fake_busy` 模拟忙闲（不碰真实 session �
 本轮归零重计、今日累计 `0:09 → 0:16` **继续累加不清零**、轮次记到 **2 轮**、落盘 `TodayBusySecs=16.0 / TodayRuns=2`；
 注入昨天的 `7200 秒 / 9 轮` 后重启 → 显示回到 `今日 0:03`、落盘立即刷成今天的 `0 / 0`（跨天清零成立）。
 
-### 1.5 V1.6：菜单加「关于 Codex小灯」区块（2026-11-01，交接单 JJ-2026-1101-01）
+### 1.5 V1.6：菜单加「关于 Codex小灯」区块（2026-11-01）
 
 需求出处：两个小灯已开源到 GitHub，但**应用内无任何署名与出处** → 用户不知道去哪看新版、去哪提问题。
 放在「更换提示音」下方、重启项上方。
 
 ```
 关于 Codex小灯 ▸
-   版本 1.6                ← 纯显示，enabled=NO（灰＝不可点，与刚哥定的视觉分层一致）
+   版本 1.6                ← 纯显示，enabled=NO（灰＝不可点，与设计决定的视觉分层一致）
    打开项目主页 ↗          → https://github.com/GGV-007/codex-lamp
    问题反馈 ↗              → https://github.com/GGV-007/codex-lamp/issues
 ```
@@ -162,7 +162,7 @@ debug 版用哨兵文件 `/tmp/fake_busy` 模拟忙闲（不碰真实 session �
 
 **验证（真跑，非纸面）**：`clang -fobjc-arc -framework Cocoa -framework Carbon` 编译 **0 错误**；菜单断言 harness（源码整体 include、真跑 `applicationDidFinishLaunching:`）**15 PASS / 0 FAIL**；真实 `.app` 内带 `CODEX_LIGHT_DEBUG=1` 启动实测 `[boot] Codex小灯 v1.6 (plist=1.6)`（一致、无告警）；两个外链真实 `openURL:` 均返回 **YES**。
 
-### 1.4 V1.6：菜单加「充值卡」行（2026-11-01 刚哥指定）
+### 1.4 V1.6：菜单加「充值卡」行（2026-11-01 设计决定）
 
 需求原话：「本周剩余下面插一个目前剩余充值卡几张，并把充值卡的时间列出来，不要写过多，一行就行」。
 
@@ -175,7 +175,7 @@ debug 版用哨兵文件 `/tmp/fake_busy` 模拟忙闲（不碰真实 session �
 | 坑 | 端点是**连字符** `rate-limit-reset-credits`；写成下划线 `rate_limit_reset_credits` 返回 **404**。另：用量接口 `wham/usage` 里也有 `rate_limit_reset_credits.available_count`（只有张数，**没有到期日**） |
 | 返回 | `{ credits:[{id, status, granted_at, expires_at, title, ...}], available_count, total_earned_count }` |
 
-刚哥账号 2026-11-01 实测（脱敏）：
+维护者账号 2026-11-01 实测（脱敏）：
 
 ```json
 "credits": [{ "status": "available",
@@ -190,7 +190,7 @@ debug 版用哨兵文件 `/tmp/fake_busy` 模拟忙闲（不碰真实 session �
 **显示规则（刻意的取舍）**
 
 - 只统计 `status == "available"` 的卡；已用掉/已过期的不算进张数
-- **张数绿色加粗**（刚哥 2026-11-01 追加指定），其余文字次级灰；加粗不改字号，免得撑宽菜单
+- **张数绿色加粗**（维护者 2026-11-01 追加指定），其余文字次级灰；加粗不改字号，免得撑宽菜单
 - **只给一个时间**：取最早到期的那张（快过期先用的决策依据），不逐张罗列——菜单就 314 宽；时间精确到分钟并标注「（北京）」
 - 没有到期日字段时只显示张数（`充值卡 3 张`），**不硬编日期**
 - 网络失败：首次失败显示「充值卡：暂不可用」（不编 0 张吓人）；已有数据后失败保留上次结果
@@ -256,7 +256,7 @@ debug 版用哨兵文件 `/tmp/fake_busy` 模拟忙闲（不碰真实 session �
 | 修法 | `soundPrefs` 改用 `[NSUserDefaults standardUserDefaults]` |
 | 验证 | 在 `Codex小灯.app` 内跑自测、并用 `defaults` 外部写入后由 app 内二进制读回验证（与 WB 同法，见 WB 文档 0.9） |
 
-### 1.2 V1.4：菜单「重启 / 退出」加图标（2026-10-27 刚哥指定）
+### 1.2 V1.4：菜单「重启 / 退出」加图标（2026-10-27 设计决定）
 
 | 项 | 做法 |
 |----|------|
@@ -274,7 +274,7 @@ debug 版用哨兵文件 `/tmp/fake_busy` 模拟忙闲（不碰真实 session �
 | 修法 | ① `soundPrefs` 改成 `dispatch_once` 进程内单例；② `saveSoundPrefs` 结尾加 `[d synchronize]`（立刻落盘，不等系统异步 flush） |
 | 影响面 | 与 WB小灯 同源同款（V2.3 同步修掉） |
 
-> **V0.8 变更（2026-10-26，刚哥指定）**：点开菜单后，「5小时剩余：**0%**」这一行的 **0% 也要黄色呼吸**。
+> **V0.8 变更（2026-10-26，设计决定）**：点开菜单后，「5小时剩余：**0%**」这一行的 **0% 也要黄色呼吸**。
 > 实现：新增 `lastFiveLine` / `lastWeekLine` 缓存菜单两行的原文；原来的 `setUsageField:` 拆成
 > `renderUsageLines` + `renderUsageField:text:baseColor:breathing:`（先按数字区间染绿/红，breathing=YES 时数字改用
 > `systemYellow` 且 alpha 取当前 `breathAlpha`）；`tickBreath` 里除 `renderStatusTitle` 再加一次 `renderUsageLines`。
@@ -283,7 +283,7 @@ debug 版用哨兵文件 `/tmp/fake_busy` 模拟忙闲（不碰真实 session �
 > `NSConcreteMutableAttributedString initWithString:attributes: nil value`，每帧抛异常 → 呼吸帧停摆、alpha 卡死在 0.92。
 > 已加 nil 保护（`if (self.lastFiveLine)`）；修复后实测采样 alpha 0.62→0.29→0.29→0.58→1.00，与 `breathAlpha` 逐帧一致。
 > 本周那一行 `breathing=NO` 不参与呼吸；文字部分仍用 `labelColor` / `secondaryLabelColor` 保持黑白层级。
-> **V0.5 变更（2026-10-17 追加）**：删掉「显示当前日志」按钮（刚哥指定，无意义）。
+> **V0.5 变更（2026-10-17 追加）**：删掉「显示当前日志」按钮（设计决定，无意义）。
 > **V0.5 变更**：在「退出」上方新增「重启 Codex 小灯」。实现：
 > `NSWorkspaceOpenConfiguration.createsNewApplicationInstance = YES` 先拉起一个**新实例**，
 > 再 `terminate` 退出当前实例 —— 必须设 YES，否则系统认为「已在运行」不会开新的，等效于退出。
@@ -418,7 +418,7 @@ debug 版用哨兵文件 `/tmp/fake_busy` 模拟忙闲（不碰真实 session �
 本周剩余：96% · 4 天 17 小时后重置
 ```
 
-**配色（2026-10-17 刚哥定）**：只有百分比数字（含 `%`）用系统绿色（`systemGreenColor`），
+**配色（2026-10-17 设计决定）**：只有百分比数字（含 `%`）用系统绿色（`systemGreenColor`），
 其余文字保持原来的黑白层级 —— 用 `NSMutableAttributedString` 只给数字段上色，实现见 `setUsageField:text:baseColor:`。
 
 **几个刻意的设计**：
@@ -428,7 +428,7 @@ debug 版用哨兵文件 `/tmp/fake_busy` 模拟忙闲（不碰真实 session �
 | 只读凭据 | 只读 `~/.codex/auth.json`，从不写回 | 自己刷新 token 会与 Codex 抢登录态，可能把你踢下线 |
 | 失败不编数 | 首次失败显示「用量：暂不可用」；已有数据后失败**保留上次结果** | 显示 0% 或 100% 都是误导 |
 | 登录过期 | 显示「登录已过期 · 打开 Codex 刷新后自动恢复」 | Codex 自己会刷新 token，等它写回即可 |
-| 刷新频率 | **60 秒一次**（容差 5 秒；2026-10-17 刚哥定，原 300 秒） | 接口是**主动拉取**不是推送；分钟级变化（14 分 → 13 分）一分钟一拉刚好 |
+| 刷新频率 | **60 秒一次**（容差 5 秒；2026-10-17 设计决定，原 300 秒） | 接口是**主动拉取**不是推送；分钟级变化（14 分 → 13 分）一分钟一拉刚好 |
 | 不阻塞 UI | `NSURLSession` 异步 + 主线程回写 | 断网时菜单不会卡住 |
 
 **实测记录（2026-10-17 21:28）**：
@@ -458,7 +458,7 @@ static const NSTimeInterval kMinSoundGap = 2.0;   // 两声「叮」之间至少
 static const NSTimeInterval kBreathTick = 0.05;   // 黄色呼吸的步进（50ms 一帧，肉眼平滑）
 static const NSTimeInterval kBreathPeriod = 2.6;  // 呼吸一个明→暗→明周期（秒），"慢慢"呼吸
 
-// ---- 关于 / 开源署名（V1.6，交接单 JJ-2026-1101-01）----
+// ---- 关于 / 开源署名（V1.6）----
 // 版本号唯一来源：菜单「关于 Codex小灯 → 版本 x.y」从这里读。
 // 升版时改这一处即可；同时记得 Info.plist 的 CFBundleShortVersionString / CFBundleVersion 要跟上
 // （启动时在 CODEX_LIGHT_DEBUG=1 下会比对，不一致会打印告警）。
@@ -556,7 +556,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
     [self loadSoundPrefs];
     [self loadBusyStats];   // V1.7：恢复今日累计忙碌时长与轮次（跨天自动归零）
 
-    // V1.6（交接单 JJ-2026-1101-01）：版本常量与 Info.plist 对不上时告警，
+    // V1.6：版本常量与 Info.plist 对不上时告警，
     // 防止「改了源码忘了升 plist」或反过来——只在调试模式下打印，正常启动静默。
     if (getenv("CODEX_LIGHT_DEBUG")) {
         NSString *plistVer = [[NSBundle mainBundle]
@@ -572,7 +572,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
 
     self.menu = [[NSMenu alloc] initWithTitle:@"Codex小灯"];
     self.menu.delegate = self;
-    // V1.0 改版（2026-10-26 刚哥指定）：「当前任务」提为第一行、整行绿字大一号；「最近活动」第二行原样式
+    // V1.0 改版（2026-10-26 设计决定）：「当前任务」提为第一行、整行绿字大一号；「最近活动」第二行原样式
     [self.menu addItem:[self fieldItemWithTitle:@"当前任务：未检测" assign:^(NSTextField *field) {
         self.taskField = field;
     }]];
@@ -593,7 +593,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
     [self.menu addItem:[self fieldItemWithTitle:@"本周剩余：--" assign:^(NSTextField *field) {
         self.usageWeekField = field;
     }]];
-    // V1.6（2026-11-01 刚哥指定）：本周剩余下面加一行充值卡，只显示「几张 + 最近到期日」
+    // V1.6（2026-11-01 设计决定）：本周剩余下面加一行充值卡，只显示「几张 + 最近到期日」
     [self.menu addItem:[self fieldItemWithTitle:@"充值卡：--" assign:^(NSTextField *field) {
         self.usageCardField = field;
     }]];
@@ -605,7 +605,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
     self.usageCardField.textColor = [NSColor secondaryLabelColor];
     [self.menu addItem:[NSMenuItem separatorItem]];
 
-    // ---- V1.6（2026-11-01 刚哥指定）：一键跳 Tibo 的 X，单独放两个分隔线中间 ----
+    // ---- V1.6（2026-11-01 设计决定）：一键跳 Tibo 的 X，单独放两个分隔线中间 ----
     // OpenAI 每次发 Codex 额度重置，都是 Codex&ChatGPT 负责人 Tibo（Thibault Sottiaux）
     // 先在 X 上发帖（@thsottiaux），官方没有重置状态页，盯他最快。
     NSMenuItem *tibo = [[NSMenuItem alloc] initWithTitle:@"去Tibo 的 X 账号看看"
@@ -613,7 +613,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
                                            keyEquivalent:@""];
     tibo.target = self;
     tibo.representedObject = @"https://x.com/thsottiaux";
-    // 只有「Tibo」这个词黑体粗，其余常规（2026-11-01 刚哥指定：看好，就粗 Tibo 一个词）
+    // 只有「Tibo」这个词黑体粗，其余常规（2026-11-01 设计决定：看好，就粗 Tibo 一个词）
     {
         NSString *tiboTitle = tibo.title;
         NSMutableAttributedString *ta = [[NSMutableAttributedString alloc]
@@ -677,12 +677,12 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
     [self.menu addItem:soundRoot];
     [self refreshSoundMenuItems];
 
-    // ---- 关于（V1.6，交接单 JJ-2026-1101-01）：版本号 + 项目主页 + 问题反馈 ----
+    // ---- 关于（V1.6）：版本号 + 项目主页 + 问题反馈 ----
     // 目的：应用内留出处。用户看到新版本 → 点链接去 Releases 下载 → 形成升级闭环。
     NSMenuItem *aboutRoot = [[NSMenuItem alloc] initWithTitle:@"关于 Codex小灯" action:nil keyEquivalent:@""];
     NSMenu *aboutMenu = [[NSMenu alloc] initWithTitle:@"关于 Codex小灯"];
 
-    // 版本行：纯显示，不可点（刚哥定的视觉分层——灰＝只读信息，亮白＝可点按钮）
+    // 版本行：纯显示，不可点（设计决定的视觉分层——灰＝只读信息，亮白＝可点按钮）
     NSMenuItem *verItem = [[NSMenuItem alloc]
         initWithTitle:[NSString stringWithFormat:@"版本 %@", kAppVersion]
                action:nil
@@ -707,11 +707,11 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
     aboutRoot.submenu = aboutMenu;
     [self.menu addItem:aboutRoot];
 
-    // 分隔线：把「重启 / 退出」这类 app 操作和上面的功能项隔开（2026-10-26 刚哥指定，与 WB小灯 一致）
+    // 分隔线：把「重启 / 退出」这类 app 操作和上面的功能项隔开（2026-10-26 设计决定，与 WB小灯 一致）
     [self.menu addItem:[NSMenuItem separatorItem]];
     NSMenuItem *restart = [[NSMenuItem alloc] initWithTitle:@"重启 Codex 小灯" action:@selector(restartApp:) keyEquivalent:@""];
     restart.target = self;
-    // V1.4：左侧配「循环箭头」图标（与 WB小灯 同款同尺寸），和「退出」的图标位对齐（2026-10-27 刚哥指定）
+    // V1.4：左侧配「循环箭头」图标（与 WB小灯 同款同尺寸），和「退出」的图标位对齐（2026-10-27 设计决定）
     NSImage *restartSym = [NSImage imageWithSystemSymbolName:@"arrow.triangle.2.circlepath"
                                       accessibilityDescription:@"重启"];
     if (restartSym) {
@@ -722,7 +722,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
 
     NSMenuItem *quit = [[NSMenuItem alloc] initWithTitle:@"退出 Codex小灯" action:@selector(quit:) keyEquivalent:@"q"];
     quit.target = self;
-    // V1.4：退出配「方框叉」图标（xmark.square），与重启同一尺寸（2026-10-27 刚哥指定）
+    // V1.4：退出配「方框叉」图标（xmark.square），与重启同一尺寸（2026-10-27 设计决定）
     NSImage *quitSym = [NSImage imageWithSystemSymbolName:@"xmark.square"
                                    accessibilityDescription:@"退出"];
     if (quitSym) {
@@ -741,7 +741,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
 - (NSMenuItem *)fieldItemWithTitle:(NSString *)title assign:(void (^)(NSTextField *field))assign {
     NSMenuItem *item = [[NSMenuItem alloc] initWithTitle:@"" action:nil keyEquivalent:@""];
     // 外层容器负责留白：左侧 16pt（与原生菜单文字对齐）、右侧 12pt；整体比旧版 300pt 窄
-    NSView *box = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 314, 24)];   // V1.1：与 WB小灯 菜单同宽 314（刚哥定：按宽的统一）
+    NSView *box = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 314, 24)];   // V1.1：与 WB小灯 菜单同宽 314（设计决定：按宽的统一）
     NSTextField *field = [NSTextField labelWithString:title];
     field.font = [NSFont systemFontOfSize:13 weight:NSFontWeightSemibold];
     field.lineBreakMode = NSLineBreakByTruncatingTail;      // 任务名过长截断，不再硬裁半截字
@@ -1357,7 +1357,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
 // 菜单用量两行：百分比染色；5 小时行在 0% 时黄色呼吸（与菜单栏 C 同一个呼吸帧）
 // 文案还没生成（启动头几秒）时直接跳过，不能拿 nil 建 attributed string
 - (void)renderUsageLines {
-    // 2026-11-01 刚哥定：非按钮行不用亮白，文字底色统一次级灰（数字仍绿 / 0% 黄呼吸）
+    // 2026-11-01 设计决定：非按钮行不用亮白，文字底色统一次级灰（数字仍绿 / 0% 黄呼吸）
     if (self.lastFiveLine) [self renderUsageField:self.usageFiveField text:self.lastFiveLine
                                         baseColor:[NSColor secondaryLabelColor] breathing:(self.fiveHourLeft == 0)];
     if (self.lastWeekLine) [self renderUsageField:self.usageWeekField text:self.lastWeekLine
@@ -1366,7 +1366,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
     if (self.lastCardLine) [self renderCardLine];
 }
 
-// V1.6（2026-11-01 刚哥指定）：充值卡行的张数数字绿色加粗，其余文字次级灰。
+// V1.6（2026-11-01 设计决定）：充值卡行的张数数字绿色加粗，其余文字次级灰。
 // 这行没有「%」，所以不能用按 % 找数字的通用逻辑，改成按「张」字往前找数字。
 - (void)renderCardLine {
     NSString *text = self.lastCardLine;
@@ -1397,7 +1397,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
 }
 
 // 只把百分比数字（含 %）染色：平时绿色；breathing=YES（5小时=0%）时黄色并按呼吸亮度忽明忽暗，
-// 其余文字保持原来的黑白层级（2026-10-26 刚哥指定：菜单里的 0% 也要呼吸）
+// 其余文字保持原来的黑白层级（2026-10-26 设计决定：菜单里的 0% 也要呼吸）
 - (void)renderUsageField:(NSTextField *)field text:(NSString *)text baseColor:(NSColor *)baseColor breathing:(BOOL)breath {
     NSMutableAttributedString *a = [[NSMutableAttributedString alloc] initWithString:text
         attributes:@{NSFontAttributeName: field.font, NSForegroundColorAttributeName: baseColor}];
@@ -1433,7 +1433,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
     // V1.1：状态词不闪了，不用跟着闪烁帧重画这一行
 }
 
-// ===== 5小时额度耗尽（0%）→ 黄色呼吸（2026-10-25 刚哥定） =====
+// ===== 5小时额度耗尽（0%）→ 黄色呼吸（2026-10-25 设计决定） =====
 // 只作用于菜单栏的「0%」两个字：黄色、alpha 按余弦 0.25↔1.0 缓慢往复（周期 2.6s），
 // 与忙闲绿闪（0.55s 硬切）完全独立；重置时间点和 /本周% 不参与。
 
@@ -1454,7 +1454,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
 
 - (void)tickBreath {
     [self renderStatusTitle];   // renderStatusTitle 内部读 breathAlpha，0% 时每帧重画
-    [self renderUsageLines];    // 菜单里「5小时剩余：0%」的黄字同步呼吸（2026-10-26 刚哥指定）
+    [self renderUsageLines];    // 菜单里「5小时剩余：0%」的黄字同步呼吸（2026-10-26 设计决定）
 }
 
 // 当前呼吸亮度：cos 从 1 → -1 → 1，映射到 0.25 ~ 1.0，起止都是全亮，明暗过渡平滑
@@ -1464,7 +1464,7 @@ static NSString * const kIssuesURL  = @"https://github.com/GGV-007/codex-lamp/is
     return 0.25 + 0.75 * (0.5 - 0.5 * cos(2.0 * M_PI * t));
 }
 
-// 状态行：V1.3（2026-10-27 刚哥定）——参考 WB小灯 面板：忙时「工作中 · 已忙 X 分 X 秒」
+// 状态行：V1.3（2026-10-27 设计决定）——参考 WB小灯 面板：忙时「工作中 · 已忙 X 分 X 秒」
 // （文字白、只有时长的两个数字绿），闲时「闲置中」；原「最近活动：…前」整行废弃（前后台都去掉）
 // ================= V1.7 忙碌时长三口径 =================
 
@@ -1573,14 +1573,14 @@ static NSString *fmtDur(double secs) {
     [title addAttribute:NSForegroundColorAttributeName value:color range:all];
     // C 旁边挂剩余额度：`C 46% 22:00 / 80%` ——
     // 5小时剩余 + 它的重置时间点（本地时钟），斜杠后=本周剩余；
-    // 各自独立染色：≥10% 绿、<10% 红；0% 黄色呼吸；百分比本身不随忙闲闪（2026-10-22/25 刚哥定）
+    // 各自独立染色：≥10% 绿、<10% 红；0% 黄色呼吸；百分比本身不随忙闲闪（2026-10-22/25 设计决定）
     NSFont *pctFont = [NSFont systemFontOfSize:12 weight:NSFontWeightSemibold];
     if (self.fiveHourLeft >= 0) {
         NSColor *fiveColor = self.fiveHourLeft < 10
             ? [NSColor colorWithCalibratedRed:1.0 green:0.30 blue:0.28 alpha:1.0]
             : [NSColor colorWithCalibratedRed:0.30 green:0.95 blue:0.45 alpha:1.0];
         // 5小时额度耗尽（0%）特例：百分比染成黄色并按呼吸亮度忽明忽暗（updateBreathTimer 驱动）；
-        // 重置时间点仍保持红色常亮，不受呼吸影响（2026-10-25 刚哥定）
+        // 重置时间点仍保持红色常亮，不受呼吸影响（2026-10-25 设计决定）
         NSColor *pctColor = fiveColor;
         if (self.fiveHourLeft == 0)
             pctColor = [[NSColor systemYellowColor] colorWithAlphaComponent:[self breathAlpha]];
@@ -1718,7 +1718,7 @@ static NSString *fmtDur(double secs) {
     [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:u]];
 }
 
-// V1.6（交接单 JJ-2026-1101-01）：「关于」里的两个外链，系统默认浏览器打开
+// V1.6：「关于」里的两个外链，系统默认浏览器打开
 - (void)openAboutLink:(id)sender {
     id obj = [sender respondsToSelector:@selector(representedObject)] ? [sender representedObject] : nil;
     NSString *u = [obj isKindOfClass:NSString.class] ? (NSString *)obj : nil;

@@ -1,6 +1,10 @@
-# Codex小灯（V1.6）
+# Codex小灯（V1.7）
+
+**Codex Lamp** — a macOS menu-bar status light for Codex: see at a glance whether Codex is working, plus your real 5-hour and weekly quota remaining. Single-file Objective-C, zero dependencies, MIT licensed.
 
 菜单栏状态灯：看着 Codex 干活，附带 Codex 真实用量显示。
+
+![Codex小灯示意图](Codex小灯-示意图.png)
 
 ## 灯语
 
@@ -12,7 +16,7 @@
 ## 面板长什么样
 
 ```
-当前任务：抖音发布辅助平台         ← 第一行，整行绿字 15 半粗
+当前任务：示例任务         ← 第一行，整行绿字 15 半粗
 工作中 · 本轮 0:21 · 今日 2:13     ← 第二行，文字白、数字绿
 闲置中 · 今日 2:13 · 今天 8 轮     ← 闲时（今日累计与轮次照样可见）
 ────────────────────────
@@ -33,8 +37,8 @@
 
 ## 安装
 
-1. 从 [Releases](../../releases) 下载 zip，解压，把 `Codex小灯.app` 拖进「应用程序」
-2. **首次打开**：未做 Apple 公证，先右键 → 打开（详见包内 `首次打开必读.txt`）
+1. 按下面「编译」一节用 clang 编出可执行文件，或从源码打包 `.app` 后拖进「应用程序」
+2. **首次打开**：未做 Apple 公证，先右键 → 打开（详见 `首次打开必读.txt`）
 3. 运行依赖：本机已使用过 Codex（有 `~/.codex/` 目录）；查用量需能访问 chatgpt.com
 
 ## 运行依赖
@@ -83,3 +87,17 @@ macOS 自带 clang 即可，零第三方依赖。通用二进制（arm64 + x86_6
 - `源码/Resources/`：早期头像帧素材，当前 C 字母版暂不依赖
 - `开发文档-Codex小灯.md`：完整开发文档（原理、信号地图、实测记录、内嵌源码）
 - `发布版/`：打包产物（`Codex小灯.app` + 开发文档 + `_历史版本归档/`）
+
+## 隐私
+
+- 所有数据都只在本机读取：会话日志判断忙闲，`~/.codex/auth.json` 只读不写、不刷新 token
+- 唯一的网络请求是向 ChatGPT 官方用量接口查询剩余额度，不向任何第三方服务器发送数据
+- 本仓库不含任何账号、token 或个人数据；提 Issue 时也请勿贴这些内容
+
+## 贡献
+
+见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 许可证
+
+[MIT](LICENSE)
